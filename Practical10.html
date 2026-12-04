@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Student Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            background-color: #f4f7fb;
+            color: #222;
+        }
+
+        header, footer {
+            background-color: #123b70;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #e1eaf5;
+            padding: 15px;
+        }
+
+        nav a {
+            color: #123b70;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background-color: #123b70;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Keyboard accessibility */
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #e07b00;
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .skip-link:focus {
+            position: static;
+            display: block;
+            padding: 10px;
+            background: white;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- Semantic header -->
+    <header>
+        <h1>ABC College</h1>
+        <p>Student Information Portal</p>
+    </header>
+
+    <!-- Semantic navigation -->
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Main webpage content -->
+    <main id="main-content">
+
+        <section id="home">
+            <h2>Welcome to ABC College</h2>
+
+            <img
+                src="college.jpg"
+                alt="Main building of ABC College"
+            >
+
+            <p>
+                ABC College provides quality education
+                and opportunities for student development.
+            </p>
+        </section>
+
+        <section id="about">
+            <h2>About Our College</h2>
+            <p>
+                Our college offers various academic
+                programs and student support services.
+            </p>
+        </section>
+
+        <section id="courses">
+            <h2>Our Courses</h2>
+
+            <ul>
+                <li>Computer Science Engineering</li>
+                <li>Mechanical Engineering</li>
+                <li>Electrical Engineering</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Student Registration Form</h2>
+
+            <p id="form-help">
+                Fields marked with an asterisk (*) are required.
+            </p>
+
+            <form action="#" method="post">
+
+                <fieldset>
+                    <legend>Student Information</legend>
+
+                    <label for="name">
+                        Full Name *
+                    </label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <label for="email">
+                        Email Address *
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="course">
+                        Select Your Course *
+                    </label>
+                    <select id="course" name="course" required>
+                        <option value="">Choose a course</option>
+                        <option value="cse">
+                            Computer Science Engineering
+                        </option>
+                        <option value="me">
+                            Mechanical Engineering
+                        </option>
+                        <option value="ee">
+                            Electrical Engineering
+                        </option>
+                    </select>
+
+                    <label for="message">
+                        Additional Information
+                    </label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="4"
+                    ></textarea>
+
+                    <button type="submit">
+                        Submit Registration
+                    </button>
+                </fieldset>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Semantic footer -->
+    <footer>
+        <p>
+            2026 ABC College.
+            All rights reserved.
+        </p>
+        <p>Contact: info@abccollege.edu</p>
+    </footer>
+
+</body>
+</html>

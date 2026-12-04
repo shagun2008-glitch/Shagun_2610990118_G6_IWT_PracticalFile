@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-classes and Pseudo-elements Example</title>
+    <style>
+        /* Global Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .testimonial-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 1. PSEUDO-ELEMENT ::before: Inserts a decorative background quotation mark */
+        .testimonial-text::before {
+            content: "“";
+            font-size: 6rem;
+            color: #e63946;
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            opacity: 0.15;
+            font-family: Georgia, serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .testimonial-text {
+            position: relative;
+            font-style: italic;
+            color: #444;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .author-info {
+            font-weight: bold;
+            color: #1d3557;
+            font-size: 0.95rem;
+        }
+
+        /* 2. PSEUDO-ELEMENT ::after: Inserts a decorative bottom accent bar */
+        .testimonial-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #e63946, #457b9d);
+        }
+
+        /* Interactive Button styling */
+        .action-btn {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 10px 20px;
+            background-color: #1d3557;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        /* 3. PSEUDO-CLASSES (:hover, :active, :focus) */
+        
+        /* Triggers when the user hovers over the button */
+        .action-btn:hover {
+            background-color: #e63946;
+            transform: translateY(-2px);
+        }
+
+        /* Triggers the exact moment the button is clicked */
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Triggers when the button is focused via keyboard navigation (Accessibility) */
+        .action-btn:focus {
+            outline: 3px solid rgba(230, 57, 70, 0.4);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="testimonial-card">
+        <p class="testimonial-text">
+            Pseudo-elements allow developers to inject functional and decorative graphics like quotation marks and borders purely through CSS, keeping the HTML clean and semantic.
+        </p>
+        <div class="author-info">— Sarah Jenkins, UI Engineer</div>
+        <a href="#" class="action-btn">Read Full Story</a>
+    </div>
+
+</body>
+</html>

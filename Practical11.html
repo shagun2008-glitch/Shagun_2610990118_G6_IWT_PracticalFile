@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Styling Example</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Internal CSS -->
+    <style>
+        h2 {
+            color: blue;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .info {
+            background-color: lightyellow;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        #footer {
+            text-align: center;
+            color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="color: red; text-align: center;">
+        Welcome to CSS Styling
+    </h1>
+
+    <h2>College Student Portal</h2>
+
+    <p class="info">
+        This paragraph demonstrates internal CSS using a class selector.
+    </p>
+
+    <p>
+        CSS stands for Cascading Style Sheets. It is used to style
+        and design web pages.
+    </p>
+
+    <p style="font-size: 20px; color: purple;">
+        This paragraph demonstrates inline CSS.
+    </p>
+
+    <div class="box">
+        This section demonstrates external CSS.
+    </div>
+
+    <footer id="footer">
+        <p>Experiment 11 - CSS Demonstration</p>
+    </footer>
+
+</body>
+</html>
+2. External CSS File (style.css)
+/* Element Selector */
+body {
+    background-color: #f0f8ff;
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+/* Element Selector */
+p {
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* Class Selector */
+.box {
+    background-color: lightblue;
+    color: navy;
+    width: 70%;
+    padding: 20px;
+    margin: 20px auto;
+    border: 2px solid blue;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+/* Hover Effect */
+.box:hover {
+    background-color: lightgreen;
+}

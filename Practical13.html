@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Card Layout</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            width: 250px;
+            height: 320px;
+            background-color: white;
+            border: 2px solid #cccccc;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: darkblue;
+        }
+
+        .price {
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .card button {
+            background-color: darkblue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .card button:hover {
+            background-color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Our Products and Services</h1>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Laptop</h2>
+            <p>High-performance laptop for students.</p>
+            <p class="price">₹45,000</p>
+            <button onclick="showMessage('Laptop')">
+                Buy Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Headphones</h2>
+            <p>Enjoy clear sound and comfortable listening.</p>
+            <p class="price">₹1,500</p>
+            <button onclick="showMessage('Headphones')">
+                Buy Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h2>Web Design</h2>
+            <p>Professional website design service.</p>
+            <p class="price">₹5,000</p>
+            <button onclick="showMessage('Web Design Service')">
+                Book Now
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        function showMessage(product) {
+            alert("Thank you for your interest in " + product + "!");
+        }
+    </script>
+
+</body>
+</html>

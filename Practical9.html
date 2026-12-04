@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Student Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f2f5fa;
+        }
+
+        header {
+            background-color: #173b70;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #24569a;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffdd57;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #173b70;
+        }
+
+        button {
+            background-color: #24569a;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #173b70;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #173b70;
+            color: white;
+            text-align: center;
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>College Student Portal</h1>
+        <p>Welcome to Your Student Dashboard</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+
+    <main>
+
+        <section id="home">
+            <h2>Home</h2>
+            <p>Welcome to the college student portal.</p>
+            <p>Access your courses, college announcements, and feedback form here.</p>
+            <button onclick="showWelcome()">Click Here</button>
+            <p id="welcome"></p>
+        </section>
+
+        <section id="courses">
+            <h2>My Courses</h2>
+            <ul>
+                <li>Structured Programming Concepts</li>
+                <li>Introduction to Web Technologies</li>
+                <li>Fundamentals of Computer Science</li>
+                <li>Linear Algebra and Calculus</li>
+            </ul>
+        </section>
+
+        <section id="announcements">
+            <h2>Announcements</h2>
+            <p>1. Check your timetable regularly.</p>
+            <p>2. Submit assignments before the deadline.</p>
+            <p>3. Check the college portal for examination updates.</p>
+        </section>
+
+        <section id="feedback">
+            <h2>Feedback Form</h2>
+
+            <form onsubmit="submitFeedback(event)">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName"
+                       placeholder="Enter your name" required>
+
+                <label for="studentEmail">Email:</label>
+                <input type="email" id="studentEmail"
+                       placeholder="Enter your email" required>
+
+                <label for="comments">Your Feedback:</label>
+                <textarea id="comments" rows="4"
+                          placeholder="Write your feedback" required></textarea>
+
+                <button type="submit">Submit Feedback</button>
+                <button type="reset" onclick="clearMessage()">Reset</button>
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p> 2026 College Student Portal | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function showWelcome() {
+            document.getElementById("welcome").textContent =
+                "Welcome! Have a great learning experience.";
+        }
+
+        function submitFeedback(event) {
+            event.preventDefault();
+
+            document.getElementById("message").textContent =
+                "Thank you! Your feedback has been submitted successfully.";
+
+            event.target.reset();
+        }
+
+        function clearMessage() {
+            document.getElementById("message").textContent = "";
+        }
+    </script>
+</body>
+</html>
+

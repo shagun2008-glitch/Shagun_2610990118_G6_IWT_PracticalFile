@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Springfield College - Home</title>
+    <style>
+        /* 1. Global Reset & Box-Sizing Fix (Prevents layout overflow and misalignment) */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* 2. Header & Navigation (Fixed link targets and alignment) */
+        header {
+            background-color: #1a365d;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        /* Fixed broken link states */
+        nav a:hover, nav a:focus {
+            color: #63b3ed;
+        }
+
+        /* 3. Main Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8)), url('campus-bg.jpg') center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            color: #e2e8f0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #3182ce;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #2b6cb0;
+        }
+
+        /* 4. Content Section / Cards */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #1a365d;
+            margin-bottom: 2rem;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 2rem;
+            width: 300px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            color: #1a365d;
+            margin-top: 0;
+        }
+
+        /* 5. Footer */
+        footer {
+            background-color: #1a365d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Working Navigation Links -->
+    <header>
+        <h1 class="logo">Springfield College</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Shape Your Future With Us</h1>
+        <p>Discover world-class academic programs, vibrant campus life, and endless opportunities for growth.</p>
+        <a href="#courses" class="btn">Explore Courses</a>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="container">
+        <h2 id="about" class="section-title">Why Choose Springfield?</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Expert Faculty</h3>
+                <p>Learn directly from industry leaders, experienced researchers, and passionate educators.</p>
+            </div>
+            <div id="courses" class="card">
+                <h3>Modern Programs</h3>
+                <p>Choose from over 50 accredited undergraduate and graduate degree pathways.</p>
+            </div>
+            <div id="contact" class="card">
+                <h3>Global Network</h3>
+                <p>Connect with a worldwide community of alumni working at top global companies.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>2026 Springfield College. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

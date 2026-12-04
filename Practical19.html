@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal Dashboard</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- 1. RESPONSIVE NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🎓 CampusPortal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Assignments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Grades</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-white small">Welcome, Alex Smith</span>
+                    <button class="btn btn-outline-light btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container my-4">
+
+        <!-- 2. FORMS & WELCOME HEADER -->
+        <div class="row align-items-center mb-4 g-3">
+            <div class="col-md-7">
+                <h1 class="h3 fw-bold text-dark mb-1">Student Dashboard</h1>
+                <p class="text-muted mb-0">Here is your academic overview for the current semester.</p>
+            </div>
+            <!-- Quick Search Form -->
+            <div class="col-md-5">
+                <form class="d-flex gap-2" role="search">
+                    <input class="form-control" type="search" placeholder="Search courses or assignments..." aria-label="Search">
+                    <button class="btn btn-dark" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 3. GRID SYSTEM & CARDS -->
+        <div class="row g-4">
+            
+            <!-- Card 1: Enrolled Courses -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-success mb-2">Active</span>
+                            <h5 class="card-title fw-bold text-dark">Enrolled Courses</h5>
+                            <p class="card-text text-muted small">You are currently enrolled in 4 core subjects and 1 elective.</p>
+                            <ul class="list-unstyled text-secondary small mb-3">
+                                <li class="py-1 border-bottom">• Data Structures & Algorithms</li>
+                                <li class="py-1 border-bottom">• Web Engineering</li>
+                                <li class="py-1">• Database Management</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-primary btn-sm w-100">View All Courses</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Pending Assignments -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Due Soon</span>
+                            <h5 class="card-title fw-bold text-dark">Assignments</h5>
+                            <p class="card-text text-muted small">You have 2 pending assignments due this week.</p>
+                            <div class="p-2 bg-light rounded mb-3 small">
+                                <strong>Web Lab 3</strong><br>
+                                <span class="text-danger">Due: Tomorrow, 11:59 PM</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary btn-sm w-100">Submit Assignment</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Recent Grades -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">Updated</span>
+                            <h5 class="card-title fw-bold text-dark">Recent Grades</h5>
+                            <p class="card-text text-muted small">Latest quiz and midterm grades posted.</p>
+                            <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded mb-2 small">
+                                <span>Midterm Exam (Database)</span>
+                                <strong class="text-success">92 / 100</strong>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline-dark btn-sm w-100">View Transcript</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Bootstrap JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

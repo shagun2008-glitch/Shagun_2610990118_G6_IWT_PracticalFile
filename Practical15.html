@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Chronicle - News Portal</title>
+    <style>
+        /* 1. GLOBAL & RELATIVE UNITS RESET */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a1a;
+            --accent-color: #d90429;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            /* Using relative unit (rem) for base font scaling */
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* 2. HEADER USING VIEWPORT UNITS */
+        .news-header {
+            background-color: var(--primary-color);
+            color: white;
+            /* Viewport units (vw) scale the padding fluidly based on screen width */
+            padding: 2vw 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        .logo {
+            font-size: clamp(1.5rem, 3vw, 2.5rem); /* Fluid typography */
+            font-weight: bold;
+            letter-spacing: -1px;
+            margin: 0;
+        }
+
+        .nav-links {
+            display: none; /* Hidden on mobile by default */
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* 3. MAIN CONTENT CONTAINER (Relative width) */
+        .news-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Hero Featured Article */
+        .hero-article {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 250px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .hero-content {
+            padding: 1.5rem;
+        }
+
+        .hero-content h2 {
+            font-size: clamp(1.25rem, 2vw, 2rem);
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        /* Sub-stories Grid */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: 100%; /* Default single column for mobile */
+            gap: 1.5rem;
+        }
+
+        .story-card {
+            background: var(--card-bg);
+            padding: 1.2rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .story-card h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .story-card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .news-footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 3vh 2vw; /* Viewport height for vertical spacing */
+            margin-top: 4rem;
+            font-size: 0.85rem;
+        }
+
+        /* 4. BREAKPOINTS & MEDIA QUERIES */
+
+        /* Tablet Viewport (min-width: 768px) */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex; /* Show navigation on tablets and up */
+            }
+
+            .stories-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2-column layout for tablets */
+            }
+
+            .hero-article {
+                flex-direction: row; /* Side-by-side layout for hero */
+            }
+
+            .hero-image {
+                width: 50%;
+                height: auto;
+            }
+
+            .hero-content {
+                width: 50%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+
+        /* Desktop Viewport (min-width: 1024px) */
+        @media (min-width: 1024px) {
+            .stories-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3-column grid for wide desktops */
+            }
+
+            .news-container {
+                width: 85%; /* Slightly tighter max container constraint for readability */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="news-header">
+        <h1 class="logo">The Chronicle</h1>
+        <nav class="nav-links">
+            <a href="#">World</a>
+            <a href="#">Tech</a>
+            <a href="#">Business</a>
+            <a href="#">Culture</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="news-container">
+
+        <!-- Hero Article -->
+        <article class="hero-article">
+            <div class="hero-image">Featured Image Placeholder</div>
+            <div class="hero-content">
+                <span style="color: var(--accent-color); font-weight: bold; font-size: 0.85rem; text-transform: uppercase;">Breaking News</span>
+                <h2>Global Climate Summit Reaches Historic Agreement on Renewable Transition Targets</h2>
+                <p>Delegates from over 190 nations have finalized a comprehensive roadmap aimed at accelerating clean energy adoption over the next decade.</p>
+            </div>
+        </article>
+
+        <!-- Sub-stories Grid -->
+        <section class="stories-grid">
+            <div class="story-card">
+                <h3>Tech Markets Rally</h3>
+                <p>Semiconductor stocks surge following breakthrough announcements in quantum computing research.</p>
+            </div>
+            <div class="story-card">
+                <h3>Urban Mobility Shift</h3>
+                <p>Major metropolitan areas expand pedestrian-only zones to reduce carbon footprints.</p>
+            </div>
+            <div class="story-card">
+                <h3>Space Exploration</h3>
+                <p>Next-generation orbital telescope captures unprecedented imagery of distant stellar nurseries.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="news-footer">
+        <p>&copy; 2026 The Daily Chronicle. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
